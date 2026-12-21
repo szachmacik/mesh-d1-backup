@@ -1,8 +1,8 @@
 name: Turso Auto-Backup
 
 on:
-  schedule:
-    - cron: '0 2 * * *'  # Daily at 2 AM UTC
+  # Schedule disabled: the job committed live DB tables to a public repo.
+  # Move backups to a private store before re-enabling.
   workflow_dispatch:
 
 jobs:
@@ -33,6 +33,5 @@ jobs:
         run: |
           git config user.name "Claude Auto-Backup"
           git config user.email "claude@ofshore.dev"
-          git add backups/
-          git commit -m "🔄 Auto-backup Turso - $(date +%Y-%m-%d)" || echo "No changes"
-          git push
+          echo "Refusing to commit DB dumps to this repository."
+          exit 1

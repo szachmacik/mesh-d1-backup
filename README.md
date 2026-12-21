@@ -2,8 +2,8 @@
 
 **Database Backup & Export**
 
-- `kb-metadata-turso.sql` - SQL INSERT statements (476KB)
-- `kb-metadata-turso.csv` - CSV export (317KB)
+- Dumps removed from this public repo (see PR). Store backups in a private location.
+- Dumps removed from this public repo (see PR). Store backups in a private location.
 
 **Info:**
 - Records: 5800
