@@ -5,15 +5,21 @@ on:
     - cron: '0 2 * * *'  # Daily at 2 AM UTC
   workflow_dispatch:
 
+permissions:
+  contents: write  # needed for the final git push
+
 jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
+      - uses: actions/checkout@v4
+
       - name: Install Turso CLI
-        run: curl -sSfL https://get.tur.so/install.sh | bash
-      
+        run: |
+          curl -sSfL https://get.tur.so/install.sh | bash
+          # The installer only updates shell profiles; make turso visible to later steps.
+          echo "$HOME/.turso" >> "$GITHUB_PATH"
+
       - name: Export from Turso
         env:
           TURSO_CONNECTION_URL: ${{ secrets.TURSO_URL }}
